@@ -1,0 +1,15 @@
+# Simulation outputs
+*.vcd
+*.fst
+*.lxt
+
+# Compiled files
+*.vvp
+*.out
+
+# Temporary files
+*.log
+*.tmp
+
+# VS Code
+.vscode
