@@ -1,0 +1,323 @@
+# 4-Bit Ripple Carry Adder using Verilog
+
+## 1. Project Overview
+
+This project implements a 4-bit Ripple Carry Adder (RCA) using Verilog HDL.
+
+A Ripple Carry Adder performs binary addition of two 4-bit numbers along with an initial carry input (`Cin`).
+
+The design uses four Full Adders connected in series. The carry output of each Full Adder is connected to the carry input of the next Full Adder.
+
+## 2. Objectives
+
+- Understand multi-bit binary addition.
+- Design a 4-bit Ripple Carry Adder.
+- Implement the circuit using Verilog HDL.
+- Understand carry propagation between Full Adders.
+- Verify the design using simulation.
+- Analyse waveforms using GTKWave.# 4-Bit Ripple Carry Adder using Verilog
+
+## 1. Project Overview
+
+This project implements a 4-bit Ripple Carry Adder (RCA) using Verilog HDL.
+
+A Ripple Carry Adder performs binary addition of two 4-bit numbers along with an initial carry input (`Cin`).
+
+The design uses four Full Adders connected in series. The carry output of each Full Adder is connected to the carry input of the next Full Adder.
+
+## 2. Objectives
+
+- Understand multi-bit binary addition.
+- Design a 4-bit Ripple Carry Adder.
+- Implement the circuit using Verilog HDL.
+- Understand carry propagation between Full Adders.
+- Verify the design using simulation.
+- Analyse waveforms using GTKWave.
+
+## 3. Architecture
+
+The design consists of four Full Adders:
+
+- FA0: Processes bit 0 (LSB).
+- FA1: Processes bit 1.
+- FA2: Processes bit 2.
+- FA3: Processes bit 3 (MSB).
+
+Carry connections:
+
+```text
+Cin → FA0 → C1 → FA1 → C2 → FA2 → C3 → FA3 → Cout
+```
+
+Each Full Adder calculates one sum bit and generates a carry output.
+
+## 4. Inputs and Outputs
+
+| Signal | Description |
+|---|---|
+| A[3:0] | First 4-bit input |
+| B[3:0] | Second 4-bit input |
+| Cin | Initial carry input |
+| SUM[3:0] | 4-bit sum output |
+| Cout | Final carry output |
+
+The complete result is represented as:
+
+```text
+{Cout, SUM[3:0]}
+```
+
+## 5. Full Adder Boolean Equations
+
+Sum:
+
+```text
+SUM = A XOR B XOR Cin
+```
+
+Carry:
+
+```text
+Cout = (A AND B) OR (B AND Cin) OR (A AND Cin)
+```
+
+## 6. Project Structure
+
+```text
+04-Ripple-Carry-Adder/
+│
+├── rtl/
+│   ├── full_adder.v
+│   └── ripple_carry_adder.v
+│
+├── testbench/
+│   └── ripple_carry_adder_tb.v
+│
+├── simulation/
+│   └── ripple_carry_adder.vcd
+│
+├── results/
+│   └── ripple_carry_waveform.png
+│
+├── docs/
+│
+└── README.md
+```
+
+## 7. Simulation Tools
+
+- Ubuntu Linux
+- Visual Studio Code
+- Icarus Verilog
+- GTKWave
+
+## 8. Simulation Commands
+
+Compile the design:
+
+```bash
+iverilog -o simulation/ripple_carry_adder.vvp rtl/full_adder.v rtl/ripple_carry_adder.v testbench/ripple_carry_adder_tb.v
+```
+
+Run the simulation:
+
+```bash
+vvp simulation/ripple_carry_adder.vvp
+```
+
+Open the waveform:
+
+```bash
+gtkwave simulation/ripple_carry_adder.vcd
+```
+
+## 9. Simulation Test Cases
+
+| A | B | Cin | Expected Result | Cout | SUM |
+|---|---|---|---|---|---|
+| 0000 | 0000 | 0 | 00000 | 0 | 0000 |
+| 0011 | 0010 | 0 | 00101 | 0 | 0101 |
+| 0101 | 0011 | 0 | 01000 | 0 | 1000 |
+| 1111 | 0001 | 0 | 10000 | 1 | 0000 |
+| 1111 | 1111 | 0 | 11110 | 1 | 1110 |
+| 1010 | 0101 | 1 | 10000 | 1 | 0000 |
+| 1111 | 1111 | 1 | 11111 | 1 | 1111 |
+
+## 10. Waveform Result
+
+The simulation waveform was generated using GTKWave.
+
+The waveform verifies:
+- Changes in both 4-bit input operands.
+- Initial carry input.
+- Intermediate carry propagation through C1, C2 and C3.
+- Correct 4-bit sum output.
+- Final carry output.
+
+![Ripple Carry Adder Waveform](results/ripple_carry_waveform.png)
+
+## 11. Key Learning Outcomes
+
+- Hierarchical Verilog design.
+- Module instantiation.
+- Positional bit connections.
+- Carry propagation in binary arithmetic.
+- RTL simulation and waveform analysis.
+- Digital circuit verification.
+
+## 12. Future Improvements
+
+- Implement an 8-bit Ripple Carry Adder.
+- Compare Ripple Carry Adder with Carry Look-Ahead Adder.
+- Analyse propagation delay.
+- Explore synthesis and FPGA implementation.
+
+---
+
+**Project Status:** Simulation Completed
+
+**Language:** Verilog HDL
+
+## 3. Architecture
+
+The design consists of four Full Adders:
+
+- FA0: Processes bit 0 (LSB).
+- FA1: Processes bit 1.
+- FA2: Processes bit 2.
+- FA3: Processes bit 3 (MSB).
+
+Carry connections:
+
+```text
+Cin → FA0 → C1 → FA1 → C2 → FA2 → C3 → FA3 → Cout
+```
+
+Each Full Adder calculates one sum bit and generates a carry output.
+
+## 4. Inputs and Outputs
+
+| Signal | Description |
+|---|---|
+| A[3:0] | First 4-bit input |
+| B[3:0] | Second 4-bit input |
+| Cin | Initial carry input |
+| SUM[3:0] | 4-bit sum output |
+| Cout | Final carry output |
+
+The complete result is represented as:
+
+```text
+{Cout, SUM[3:0]}
+```
+
+## 5. Full Adder Boolean Equations
+
+Sum:
+
+```text
+SUM = A XOR B XOR Cin
+```
+
+Carry:
+
+```text
+Cout = (A AND B) OR (B AND Cin) OR (A AND Cin)
+```
+
+## 6. Project Structure
+
+```text
+04-Ripple-Carry-Adder/
+│
+├── rtl/
+│   ├── full_adder.v
+│   └── ripple_carry_adder.v
+│
+├── testbench/
+│   └── ripple_carry_adder_tb.v
+│
+├── simulation/
+│   └── ripple_carry_adder.vcd
+│
+├── results/
+│   └── ripple_carry_waveform.png
+│
+├── docs/
+│
+└── README.md
+```
+
+## 7. Simulation Tools
+
+- Ubuntu Linux
+- Visual Studio Code
+- Icarus Verilog
+- GTKWave
+
+## 8. Simulation Commands
+
+Compile the design:
+
+```bash
+iverilog -o simulation/ripple_carry_adder.vvp rtl/full_adder.v rtl/ripple_carry_adder.v testbench/ripple_carry_adder_tb.v
+```
+
+Run the simulation:
+
+```bash
+vvp simulation/ripple_carry_adder.vvp
+```
+
+Open the waveform:
+
+```bash
+gtkwave simulation/ripple_carry_adder.vcd
+```
+
+## 9. Simulation Test Cases
+
+| A | B | Cin | Expected Result | Cout | SUM |
+|---|---|---|---|---|---|
+| 0000 | 0000 | 0 | 00000 | 0 | 0000 |
+| 0011 | 0010 | 0 | 00101 | 0 | 0101 |
+| 0101 | 0011 | 0 | 01000 | 0 | 1000 |
+| 1111 | 0001 | 0 | 10000 | 1 | 0000 |
+| 1111 | 1111 | 0 | 11110 | 1 | 1110 |
+| 1010 | 0101 | 1 | 10000 | 1 | 0000 |
+| 1111 | 1111 | 1 | 11111 | 1 | 1111 |
+
+## 10. Waveform Result
+
+The simulation waveform was generated using GTKWave.
+
+The waveform verifies:
+- Changes in both 4-bit input operands.
+- Initial carry input.
+- Intermediate carry propagation through C1, C2 and C3.
+- Correct 4-bit sum output.
+- Final carry output.
+
+![Ripple Carry Adder Waveform](results/ripple_carry_waveform.png)
+
+## 11. Key Learning Outcomes
+
+- Hierarchical Verilog design.
+- Module instantiation.
+- Positional bit connections.
+- Carry propagation in binary arithmetic.
+- RTL simulation and waveform analysis.
+- Digital circuit verification.
+
+## 12. Future Improvements
+
+- Implement an 8-bit Ripple Carry Adder.
+- Compare Ripple Carry Adder with Carry Look-Ahead Adder.
+- Analyse propagation delay.
+- Explore synthesis and FPGA implementation.
+
+---
+
+**Project Status:** Simulation Completed
+
+**Language:** Verilog HDL
