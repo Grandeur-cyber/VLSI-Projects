@@ -1,0 +1,38 @@
+`timescale 1ns/1ps
+
+module full_adder_tb;
+
+    reg A, B, Cin;
+    wire SUM, Cout;
+
+    full_adder uut (
+        .A(A),
+        .B(B),
+        .Cin(Cin),
+        .SUM(SUM),
+        .Cout(Cout)
+    );
+
+    initial begin
+
+        $dumpfile("simulation/full_adder.vcd");
+        $dumpvars(0, full_adder_tb);
+
+        $display("A B Cin | SUM Cout");
+        $monitor("%b %b  %b  |  %b    %b",
+                  A, B, Cin, SUM, Cout);
+
+        A=0; B=0; Cin=0; #10;
+        A=0; B=0; Cin=1; #10;
+        A=0; B=1; Cin=0; #10;
+        A=0; B=1; Cin=1; #10;
+        A=1; B=0; Cin=0; #10;
+        A=1; B=0; Cin=1; #10;
+        A=1; B=1; Cin=0; #10;
+        A=1; B=1; Cin=1; #10;
+
+        $finish;
+
+    end
+
+endmodule
